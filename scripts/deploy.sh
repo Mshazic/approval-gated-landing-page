@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-: "${DEPLOY_HOST:?DEPLOY_HOST is required}"
-: "${DEPLOY_USER:?DEPLOY_USER is required}"
+
+: "${DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')}"
+: "${DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | tr -d '[:space:]')}"
 : "${DEPLOY_SSH_KEY:?DEPLOY_SSH_KEY is required}"
 : "${DEPLOY_KNOWN_HOSTS:?DEPLOY_KNOWN_HOSTS is required}"
 : "${IMAGE_REF:?IMAGE_REF is required}"
